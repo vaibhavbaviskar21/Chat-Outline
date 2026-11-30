@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat Outline</title>
+</head>
+<body>
+  <header class="masthead">
+    <div class="topline"><span class="brand"><span class="brand-icon" aria-hidden="true"></span>Chat Outline</span>
+      <button id="settings-toggle" type="button" aria-controls="source-settings" aria-expanded="false">Settings</button></div>
+    <div class="conversation-header">
+      <h1 id="capture-title" hidden></h1>
+      <p id="coverage"></p>
+      <p id="connection" role="status"></p>
+    </div>
+  </header>
+
+  <main>
+    <section class="source" id="source-settings" aria-label="Settings" hidden>
+      <fieldset class="appearance">
+        <legend>Appearance</legend>
+        <div class="theme-choices">
+          <label><input type="radio" name="theme" value="chatgpt" checked><span>Match ChatGPT</span></label>
+          <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+        </div>
+      </fieldset>
+      <nav aria-label="Views" class="views">
+        <button type="button" data-view="outline" aria-pressed="true" aria-controls="outline">Outline</button>
+        <button type="button" data-view="handoff" aria-pressed="false" aria-controls="handoff" aria-label="Continue in new chat">Handoff</button>
+      </nav>
+      <details class="tool-group" id="library">
+        <summary>Study library</summary>
+        <label for="collection">Collection</label>
+        <input id="collection" maxlength="60" placeholder="e.g. Machine learning">
+        <button type="button" id="save-chat">Save this chat</button>
+        <label for="library-collection">Browse collection</label>
+        <select id="library-collection"><option value="">All collections</option></select>
+        <p id="library-status" role="status"></p>
+        <div id="saved-chats"></div>
+        <div id="saved-prompts"></div>
+      </details>
+      <details class="tool-group" id="exports">
+        <summary>Export conversation</summary>
+        <label class="checkbox"><input type="checkbox" id="export-saved"> Bookmarked turns only</label>
+        <div class="row">
+          <button type="button" data-export="md">Markdown</button>
+          <button type="button" data-export="html">Printable HTML</button>
+          <button type="button" data-export="json">JSON</button>
+        </div>
+        <p>Open the HTML file and choose Print to save a PDF.</p>
+      </details>
+      <details class="tool-group" id="source-tools" open>
+        <summary>Source and history</summary>
+      <label for="source">Source</label>
+      <select id="source"><option value="live">Open ChatGPT tab</option><option value="export" disabled>Local ChatGPT export</option></select>
+      <label for="file">ChatGPT export JSON</label>
+      <input id="file" type="file" accept=".json,application/json">
+      <div id="import-controls" hidden>
+        <label for="conversation">Conversation</label><select id="conversation"></select>
+        <label for="branch">Branch</label><select id="branch"></select>
+      </div>
+      <p id="import-status" role="status"></p>
+      <div class="row connection-actions">
+        <button id="refresh" type="button">Reconnect</button>
+        <button id="rebuild-history" type="button">Rebuild outline</button>
+      </div>
+      </details>
+      <details id="connection-log" class="connection-log">
+        <summary>Connection log</summary>
+        <p>Shows scan and navigation events. Chat text, titles, URLs, and message IDs are excluded.</p>
+        <div class="row">
+          <button type="button" id="run-check">Run connection check</button>
+          <button type="button" id="copy-log">Copy connection log</button>
+        </div>
+        <textarea id="connection-events" aria-label="Connection events" spellcheck="false" rows="8" readonly></textarea>
+        <p id="log-feedback" role="status"></p>
+      </details>
+      <p id="build-version" aria-label="Extension version"></p>
+    </section>
+    <p id="feedback" role="status"></p>
+    <div id="capture-help" class="capture-help" hidden>
+      <p id="capture-help-text"></p>
+      <div class="row">
+        <button type="button" id="rescan-empty">Scan again</button>
+        <button type="button" id="open-log">Open connection log</button>
+      </div>
+    </div>
+    <section id="outline" aria-label="Outline">
+      <div id="history-controls" class="row" hidden>
+        <span id="history-status" role="status"></span>
+        <button id="resume-history" type="button" hidden>Continue indexing</button>
+        <button id="cancel-history" type="button" hidden>Cancel</button>
+      </div>
+      <div class="outline-tools">
+        <label class="sr-only" for="filter">Find questions, prompts, or answers</label>
+        <div class="search-field"><span class="search-icon" aria-hidden="true"></span><input type="search" id="filter" placeholder="Find a question or answer" aria-keyshortcuts="/" aria-describedby="search-results"><kbd aria-hidden="true">/</kbd></div>
+        <div class="outline-filters">
+          <label class="filter-select"><span class="sr-only">Search scope</span><select id="search-scope" aria-label="Search scope"><option value="all">All content</option><option value="sections">Questions &amp; headings</option><option value="prompts">Prompts</option><option value="answers">Answers</option></select></label>
+          <label class="checkbox saved-filter"><input type="checkbox" id="bookmarks-only" aria-label="Bookmarks only"> Saved</label>
+          <label class="filter-select recent-filter"><span class="sr-only">Turns shown</span><select id="recent" aria-label="Turns shown"><option value="0">All turns</option><option value="10">Latest 10</option><option value="25">Latest 25</option><option value="50">Latest 50</option></select></label>
+        </div>
+        <div class="position">
+          <div><span id="reading"></span><span id="search-results" role="status"></span></div>
+          <div class="navigation" aria-label="Turn navigation">
+            <button type="button" id="reveal" aria-label="Show current turn" title="Show current turn">Current</button>
+            <button type="button" id="first" aria-label="First" title="First turn">&#x21E4;</button>
+            <button type="button" id="previous" aria-label="Previous" title="Previous turn (Alt+Shift+Up)">&#x2039;</button>
+            <button type="button" id="next" aria-label="Next" title="Next turn (Alt+Shift+Down)">&#x203A;</button>
+            <button type="button" id="last" aria-label="Last" title="Last turn">&#x21E5;</button>
+          </div>
+        </div>
+      </div>
+      <p id="empty"></p>
+      <button type="button" id="clear-filters" hidden>Clear filters</button>
+      <ol id="turns"></ol>
+    </section>
+
+    <section id="handoff" aria-label="Continue in new chat" hidden>
+      <p>Copy a summary request into ChatGPT, then paste the reply here to edit your brief.</p>
+      <p id="handoff-capture"></p>
+      <div class="row">
+        <button type="button" id="copy-request" class="primary">Copy summary request</button>
+        <button type="button" id="refresh-handoff">Use latest capture</button>
+      </div>
+      <details id="chunks" hidden>
+        <summary>Split a long transcript into requests</summary>
+        <p id="chunk-instructions"></p>
+        <label for="chunk-select">Chunk</label><select id="chunk-select"></select>
+        <div class="row"><button type="button" id="copy-chunk">Copy chunk request</button><button type="button" id="copy-merge">Copy merge request</button></div>
+      </details>
+      <label for="brief">Handoff brief</label><textarea id="brief" rows="10" placeholder="Paste or write your brief here"></textarea>
+      <div class="row"><button type="button" id="copy-open" class="primary">Copy brief &amp; open new chat</button><button type="button" id="save-brief">Save brief</button></div>
+    </section>
+    <label for="manual-copy" id="manual-label" hidden>Clipboard fallback. Select the text and copy it manually.</label>
+    <textarea id="manual-copy" rows="6" readonly hidden></textarea>
+  </main>
+  <dialog id="item-dialog" aria-labelledby="item-heading">
+    <form id="item-form">
+      <div class="dialog-head"><h2 id="item-heading"></h2><button type="button" id="close-item" aria-label="Close">×</button></div>
+      <p id="item-preview"></p>
+      <div class="row"><button type="button" id="copy-item">Copy text</button><button type="button" id="save-prompt">Save as reusable prompt</button></div>
+      <div id="annotation-fields">
+        <label for="item-label">Label</label><input id="item-label" maxlength="80" placeholder="Optional short title">
+        <label for="item-note">Note</label><textarea id="item-note" maxlength="2000" rows="3" placeholder="What do you want to remember?"></textarea>
+        <label for="item-color">Bookmark color</label><select id="item-color"><option value="">Default</option><option value="violet">Violet</option><option value="teal">Teal</option><option value="amber">Amber</option></select>
+        <div class="row"><button type="submit" class="primary" id="save-item">Save bookmark</button><button type="button" id="remove-item">Remove bookmark</button></div>
+      </div>
+      <p id="item-feedback" role="status"></p>
+    </form>
+  </dialog>
+  <script type="module" src="./src/outline/panel.ts"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Project conversation fixture</title>
+  <style>
+    body { margin: 0 }
+    [role="main"] { height: 95vh; overflow-y: auto }
+    [data-turn-key] { padding: 24px; min-height: 125vh }
+    .layoutless { display: contents }
+  </style>
+</head>
+<body>
+  <main aria-label="Project navigation"></main>
+  <div data-thread-user-message-navigation-content style="height: 1px"></div>
+  <div data-app-action-timeline-scroll role="region" aria-label="Conversation" style="height:95vh; overflow-y:auto">
+    <div data-thread-user-message-navigation-content>
+      <div data-thread-find-target="conversation" data-chatgpt-conversation-selection-target="true">
+        <div data-turn-key="fallback-turn-0">
+          <div data-chatgpt-search-unit-key="fallback-turn-0:0:user" data-chatgpt-search-message-ids="project-u1 project-u1">
+            <button data-testid="file-pill">example.pdf</button>
+          </div>
+        </div>
+        <div data-turn-key="fallback-turn-1">
+          <div class="layoutless" data-content-search-unit-key="fallback-turn-1:0:assistant" data-chatgpt-search-message-ids="project-a1 project-a2">
+            <h4 data-conversation-role="assistant" hidden>ChatGPT said</h4>
+            <div data-chatgpt-selection-message-id="project-a1">
+              <div data-markdown-text-style="assistant-message"><p>I received the question paper.</p></div>
+            </div>
+            <div data-chatgpt-selection-message-id="project-a2">
+              <div data-markdown-text-style="assistant-message" id="exam-review"><p>What should I review first?</p></div>
+            </div>
+            <div aria-hidden="true" data-chatgpt-selection-message-id="old-branch">
+              <div data-markdown-text-style="assistant-message">Inactive branch</div>
+            </div>
+          </div>
+        </div>
+        <div data-turn-key="fallback-turn-2">
+          <div data-content-search-unit-key="fallback-turn-2:0:user" data-chatgpt-search-message-ids="project-u2">
+            <div data-user-message-bubble>List the repeated questions.</div>
+          </div>
+        </div>
+        <div data-turn-key="fallback-turn-3">
+          <div data-content-search-unit-key="opaque-3">
+            <div data-response-body><p>Start with clustering.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside><div data-user-message-bubble="true">Other conversation preview</div></aside>
+  <script>
+    const review = document.querySelector('#exam-review');
+    for (let number = 1; number <= 12; number++) {
+      const question = document.createElement('h3');
+      question.id = 'exam-question-' + number;
+      question.textContent = 'Question ' + number + ': ' + (number === 12 ? 'Explain database indexing' : 'Review topic ' + number);
+      const explanation = document.createElement('p');
+      explanation.textContent = 'Example material for this practice question.';
+      explanation.style.minHeight = '90px';
+      review.append(question, explanation);
+    }
+  </script>
+</body>
+</html>

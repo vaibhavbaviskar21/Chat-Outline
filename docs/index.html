@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find and jump to questions in long ChatGPT conversations with Chat Outline, a local browser extension for Chrome and Edge.">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>Chat Outline · Find your place in long ChatGPT chats</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap site-header">
+    <a class="wordmark" href="./"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>Chat Outline</a>
+    <nav aria-label="Main navigation">
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/vaibhavbaviskar21/Chat-Outline">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="eyebrow">A browser extension for ChatGPT</p>
+        <h1 id="headline">Find your place in long chats.</h1>
+        <p class="lead">Turn a long ChatGPT conversation into a clickable outline. Jump back to a question, its answer, or a section halfway through a reply.</p>
+        <div class="actions">
+          <a class="button solid" href="https://github.com/vaibhavbaviskar21/Chat-Outline/releases/latest/download/chat-outline.zip">Download ZIP</a>
+          <a class="button outline" href="#install">Installation guide</a>
+        </div>
+        <p class="subtle hero-meta">Chrome and Edge · Runs locally · Manual install</p>
+      </div>
+
+      <figure class="preview" aria-label="Interactive outline example">
+        <div class="preview-bar"><span class="preview-brand"><span class="logo small" aria-hidden="true"><i></i><i></i><i></i></span>Study guide</span><span>Interactive preview</span></div>
+        <div class="preview-body">
+          <aside class="preview-outline" aria-label="Example outline">
+            <h2>Chat Outline</h2>
+            <p>Machine learning</p>
+            <div class="demo-buttons">
+              <button type="button" aria-pressed="true" aria-controls="demo-answer" data-question="0"><span>01</span> Compare clustering methods</button>
+              <button type="button" aria-pressed="false" aria-controls="demo-answer" data-question="1"><span>02</span> Explain DBSCAN</button>
+              <button type="button" aria-pressed="false" aria-controls="demo-answer" data-question="2"><span>03</span> Review decision trees</button>
+            </div>
+          </aside>
+          <div class="preview-answer" id="demo-answer" aria-live="polite">
+            <p id="demo-prompt" class="example-prompt">Compare clustering methods.</p>
+            <h3 id="demo-heading">K-means vs. DBSCAN</h3>
+            <p id="demo-detail">K-means groups points around a fixed number of centroids. DBSCAN groups dense regions and can mark sparse points as noise.</p>
+            <p id="demo-tip" class="example-tip">Good exam answer: compare assumptions, cluster shape, and outliers.</p>
+          </div>
+        </div>
+        <figcaption>Select a question to see where an outline click takes you.</figcaption>
+      </figure>
+    </section>
+
+    <section class="feature-band" aria-labelledby="features-title">
+      <div class="wrap">
+        <p class="eyebrow">From chat to study guide</p>
+        <h2 id="features-title">Pick up where you left off.</h2>
+        <div class="features">
+          <article><h3>Jump to the exact section</h3><p>Pick a prompt or answer. Open Sections to jump to a heading inside a long reply. Search for text or a question number such as <kbd>Q12</kbd>.</p></article>
+          <article><h3>Keep your place as you chat</h3><p>The outline retains indexed turns as new replies stream. Return to earlier questions with First, Previous, Next, and Last.</p></article>
+          <article><h3>Save the parts you’ll revisit</h3><p>Bookmark a turn or section, add a note, and filter to your saved items. Group chats in a study collection or save a prompt to reuse.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap split" id="how" aria-labelledby="how-title">
+      <div><p class="eyebrow">How it works</p><h2 id="how-title">Your chat becomes an outline.</h2><p class="lead compact">The extension reads the ChatGPT page you open and builds the outline on your device.</p></div>
+      <ol class="detail-list">
+        <li><h3>Read what the page renders</h3><p>Opening the side panel connects it to your active ChatGPT tab. The extension groups each visible prompt with its replies and extracts recognizable headings and numbered questions.</p></li>
+        <li><h3>Index longer conversations</h3><p>If older turns are unloaded, the extension can briefly scroll through the conversation, merge the turns it finds, and return to your place. Clicking a result takes priority over indexing.</p></li>
+        <li><h3>Jump and keep reading</h3><p>Selecting a result scrolls the original chat. For an unloaded turn, the extension tries to bring that part of the conversation back into view.</p></li>
+      </ol>
+    </section>
+
+    <section class="install-band" id="install" aria-labelledby="install-title">
+      <div class="wrap split">
+        <div><p class="eyebrow">Chrome &amp; Microsoft Edge</p><h2 id="install-title">Install Chat Outline.</h2><p class="lead compact">Get the ready-to-load extension from GitHub Releases.</p><a class="button solid" href="https://github.com/vaibhavbaviskar21/Chat-Outline/releases/latest/download/chat-outline.zip">Download ZIP</a><p class="subtle"><a href="https://github.com/vaibhavbaviskar21/Chat-Outline/releases/latest">Release notes</a></p></div>
+        <ol class="detail-list">
+          <li><h3>Unzip the download</h3><p>Extract <code>chat-outline.zip</code> into a folder you can keep.</p></li>
+          <li><h3>Load the folder</h3><p>Open <code>chrome://extensions</code> or <code>edge://extensions</code>. Enable <strong>Developer mode</strong>, choose <strong>Load unpacked</strong>, and select the folder containing <code>manifest.json</code>.</p></li>
+          <li><h3>Open a ChatGPT conversation</h3><p>Refresh any tab that was already open. Click <strong>Chat Outline</strong> from the Extensions menu or pin it to the toolbar.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap split faq" aria-labelledby="faq-title">
+      <div><p class="eyebrow">Good to know</p><h2 id="faq-title">Frequently asked questions</h2></div>
+      <div class="questions">
+        <details><summary>Can it see every past conversation?</summary><p>Live capture applies to the open ChatGPT tab. Coverage depends on what ChatGPT loads. You can also import a ChatGPT export JSON file through Settings.</p></details>
+        <details><summary>Where is my data stored?</summary><p>Live outline data stays in the tab’s memory. The extension saves preferences, bookmarks, notes, and library items in your browser’s local extension storage. Exports are files you choose to download.</p></details>
+        <details><summary>Can I export a conversation or start a new chat with context?</summary><p>Settings offers Markdown, JSON, and printable HTML downloads. The handoff view builds a copyable summary request and opens a fresh ChatGPT chat after you review and copy the brief.</p></details>
+        <details><summary>What if the side panel is blank?</summary><p>Confirm Chat Outline can access <code>chatgpt.com</code>, refresh the chat, and choose <strong>Scan again</strong>. Use <strong>Settings</strong> to open the connection log or rebuild the outline.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer"><a class="wordmark" href="./"><span class="logo small" aria-hidden="true"><i></i><i></i><i></i></span>Chat Outline</a><div><a href="https://github.com/vaibhavbaviskar21/Chat-Outline">Source</a><a href="https://github.com/vaibhavbaviskar21/Chat-Outline/blob/main/PROJECT_IMPLEMENTATION.md">Implementation</a><a href="https://github.com/vaibhavbaviskar21/Chat-Outline/issues">Report an issue</a></div></footer>
+</body>
+</html>
